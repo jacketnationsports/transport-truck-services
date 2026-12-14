@@ -156,23 +156,24 @@ textarea:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 74px;
+  gap: 8px;
+  min-height: 70px;
   padding-block: 10px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 9px;
   text-decoration: none;
   min-height: var(--tap);
-  flex-shrink: 0;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .brand-mark {
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   background: var(--yellow);
   color: var(--ink);
   border: 2px solid var(--yellow);
@@ -182,9 +183,9 @@ textarea:focus-visible {
   justify-items: center;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.15rem;
+  font-size: 1rem;
   line-height: 1;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   flex-shrink: 0;
   position: relative;
 }
@@ -192,8 +193,8 @@ textarea:focus-visible {
 .brand-mark::after {
   content: "";
   position: absolute;
-  left: 6px;
-  right: 6px;
+  left: 5px;
+  right: 5px;
   top: 50%;
   height: 2px;
   background: var(--ink);
@@ -207,14 +208,15 @@ textarea:focus-visible {
 .brand-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.05;
+  line-height: 1.04;
+  min-width: 0;
 }
 
 .brand-name {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.18rem;
-  letter-spacing: 0.03em;
+  font-size: 0.98rem;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--text-light);
 }
@@ -224,12 +226,36 @@ textarea:focus-visible {
 }
 
 .brand-sub {
+  display: none;
   font-family: var(--font-mono);
   font-size: 0.65rem;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--text-muted);
   margin-top: 3px;
+}
+
+@media (min-width: 560px) {
+  .header-inner {
+    gap: 12px;
+    min-height: 74px;
+  }
+  .brand {
+    gap: 12px;
+    flex: 0 1 auto;
+  }
+  .brand-mark {
+    width: 48px;
+    height: 48px;
+    font-size: 1.15rem;
+  }
+  .brand-name {
+    font-size: 1.18rem;
+    letter-spacing: 0.03em;
+  }
+  .brand-sub {
+    display: block;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -279,26 +305,39 @@ textarea:focus-visible {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .header-call {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 5px;
   min-height: var(--tap);
-  padding: 8px 14px;
+  padding: 8px 10px;
   background: var(--yellow);
   color: var(--ink);
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.05rem;
-  letter-spacing: 0.05em;
+  font-size: 0.96rem;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   text-decoration: none;
   border: 2px solid var(--yellow);
   white-space: nowrap;
   transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+@media (min-width: 560px) {
+  .header-actions {
+    gap: 8px;
+  }
+  .header-call {
+    padding: 8px 14px;
+    font-size: 1.05rem;
+    letter-spacing: 0.05em;
+  }
 }
 
 .header-call:hover {
@@ -310,7 +349,7 @@ textarea:focus-visible {
   display: none;
 }
 
-@media (min-width: 480px) {
+@media (min-width: 640px) {
   .header-call .call-label {
     display: inline;
   }
@@ -323,14 +362,14 @@ textarea:focus-visible {
   gap: 6px;
   min-width: var(--tap);
   min-height: var(--tap);
-  padding: 0 12px;
+  padding: 0 10px;
   background: var(--charcoal-2);
   color: var(--text-light);
   border: 2px solid var(--border-mid);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   cursor: pointer;
 }
